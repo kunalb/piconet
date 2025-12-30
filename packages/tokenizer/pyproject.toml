@@ -1,0 +1,18 @@
+[project]
+name = "tokenizer"
+version = "0.0.0"
+description = "Minimal, fast tokenizer implementation"
+readme = "README.md"
+authors = [
+    { name = "Kunal Bhalla", email = "bhalla.kunal@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+tokenizer = "tokenizer:main"
+build = "tokenizer.build:main"
+
+[build-system]
+requires = ["uv_build>=0.9.15,<0.10.0"]
+build-backend = "uv_build"

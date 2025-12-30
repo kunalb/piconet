@@ -1,0 +1,25 @@
+version = 1
+revision = 3
+requires-python = ">=3.14"
+
+[manifest]
+members = [
+    "piconet",
+    "tokenizer",
+]
+
+[[package]]
+name = "piconet"
+version = "0.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "tokenizer" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tokenizer", editable = "packages/tokenizer" }]
+
+[[package]]
+name = "tokenizer"
+version = "0.0.0"
+source = { editable = "packages/tokenizer" }

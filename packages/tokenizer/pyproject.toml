@@ -6,12 +6,12 @@ readme = "README.md"
 authors = [
     { name = "Kunal Bhalla", email = "bhalla.kunal@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-tokenizer = "tokenizer:main"
-build = "tokenizer.build:main"
+tokenizer = "piconet.tokenizer:main"
+build = "piconet.tokenizer.build:main"
 
 [build-system]
 requires = ["uv_build>=0.9.15,<0.10.0"]

@@ -1,0 +1,3 @@
+"""
+A trainer implementation.
+"""

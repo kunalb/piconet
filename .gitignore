@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
 # Virtual environments / uv
 .venv/

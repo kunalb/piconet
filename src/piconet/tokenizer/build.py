@@ -4,6 +4,8 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TextIO
 
+import piconet.tokenizer._build as _build
+
 from piconet.tokenizer.vocab import Vocab
 
 
@@ -15,10 +17,7 @@ class TokenizerConfig:
 
 
 def build_vocab(files: list[TextIO], config: TokenizerConfig) -> Vocab:
-    return {}
-
-
-def _pretokenize(): ...
+    return _build.build_vocab(files, config)
 
 
 def _open_paths():

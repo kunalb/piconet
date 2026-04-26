@@ -7,10 +7,13 @@ authors = [
     { name = "Kunal Bhalla", email = "bhalla.kunal@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "hy>=1.2.0",
+    "hyrule>=1.0.1",
+]
 
 [project.scripts]
-piconet = "piconet:main"
+piconet = "piconet.main:main"
 
 [build-system]
 requires = ["uv_build>=0.9.15,<0.10.0"]

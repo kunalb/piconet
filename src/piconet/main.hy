@@ -1,11 +1,14 @@
 (import argparse)
 (require hyrule.control [defmain])
 
+(import piconet.train :as pt)
+
+
 (defn serve [args]
   (print args))
 
 (defn train [args]
-  (print args))
+  (pt.train))
 
 (defn main []
   "Explicitly available as an entrypoint"
@@ -21,7 +24,7 @@
 
   (match args.cmd
          "serve" (serve args)
-         "train" | _ (train args)))
+         (| "train"  _) (train args)))
 
 
 (defmain []

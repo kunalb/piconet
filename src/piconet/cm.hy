@@ -1,18 +1,24 @@
-;;; Utility functions to have context managers clear on exit
+;;; Utility functions with context managers
+; todo: Add this to note on python, this is a fun bit
+; todo: Add async support
 
+(import contextvars [ContextVar])
 (import functools [wraps])
 (import contextlib [ExitStack contextmanager])
 
-(defn defer [f]
+
+(setv #^ (get ContextVar ExitStack) _defer_stack
+      (ContextVar "_defer_stack"))
+
+
+(defn defer [#* args #** kwargs]
+  (.enter_context (_defer_stack.get) #* args #** kwargs))
+
+
+(defn with_defer [f]
   "Clean up context managers on function exit."
-  (defn [(wraps f)] wrapper [#* args #** kwargs]
-    (with [cleanup (ExitStack)]
-      (f #* args #** kwargs :x cleanup)))
-  (return wrapper))
-
-
-; (defn adefer [f]
-;   "Async version of defer"
-;   (defn [(wraps f)] wrapper [#* args #** kwargs]
-;     (with [cleanup (AsyncExitStack)]
-;       (await (f #* args #** kwargs :x cleanup)))))
+  ((wraps f)
+    (fn [#* args #** kwargs]
+      (with [cleanup (ExitStack)
+             _ (_defer_stack.set cleanup)]
+        (f #* args #** kwargs)))))

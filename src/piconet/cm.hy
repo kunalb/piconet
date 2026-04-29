@@ -6,9 +6,10 @@
 (import functools [wraps])
 (import contextlib [ExitStack contextmanager])
 
+(require piconet.macros [defcontextvar])
 
-(setv #^ (get ContextVar ExitStack) _defer_stack
-      (ContextVar "_defer_stack"))
+
+(defcontextvar ExitStack _defer_stack)
 
 
 (defn defer [#* args #** kwargs]

@@ -1,6 +1,8 @@
+(import contextvars [ContextVar])
 (import jax)
 
-(setv _keygen_stack [])
+(setv #^ (get ContextVar ExitStack) _keygen
+      (ContextVar "_keygen"))
 
 (defn keygen [#^ int seed]
   (setv key (jax.random.key seed))
@@ -10,4 +12,5 @@
 
 
 (defn with-seed [#^ int seed]
+  ()
   )

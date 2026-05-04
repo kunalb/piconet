@@ -1,14 +1,25 @@
 (import argparse)
 (require hyrule.control [defmain])
 
-(import piconet.train :as pt)
+(import piconet.train :as train)
+(import piconet.model :as mod)
+(import piconet.tokenizer :as tok)
+(import piconet.checkpointer :as ckpt)
+(import piconet.dataloader :as dl)
 
 
 (defn serve [args]
   (print args))
 
+
 (defn train [args]
-  (pt.train))
+  (let [model (mod.make-model)
+        dataloader (dl.make-dataloader)
+        tokenizer (tok.make-tokenizer)
+        checkpointer (ckpt.make-checkpointer)
+        trainer (train.make-trainer dataloader tokenizer model checkpointer)]
+    (trainer.train)))
+
 
 (defn main []
   "Explicitly available as an entrypoint"

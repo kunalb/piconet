@@ -40,7 +40,7 @@
     )
 
 
-(defn [with_defer] train []
+(defn [with_defer] train [config checkpointer dataloader tokenizer model]
   "Build the model"
   (print "Training...")
   (setv config (Config))

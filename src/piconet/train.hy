@@ -46,3 +46,7 @@
   (setv config (Config))
   (defer (with-seed config.seed))
   (print (jax-rand)))
+
+
+(defn make-trainer [dataloader tokenizer model checkpointer]
+  (fn [] (print "Training...")))

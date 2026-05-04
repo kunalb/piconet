@@ -1,7 +1,7 @@
 (import argparse)
 (require hyrule.control [defmain])
 
-(import piconet.train :as train)
+(import piconet.train :as t)
 (import piconet.model :as mod)
 (import piconet.tokenizer :as tok)
 (import piconet.checkpointer :as ckpt)
@@ -17,8 +17,8 @@
         dataloader (dl.make-dataloader)
         tokenizer (tok.make-tokenizer)
         checkpointer (ckpt.make-checkpointer)
-        trainer (train.make-trainer dataloader tokenizer model checkpointer)]
-    (trainer.train)))
+        trainer (t.make-trainer dataloader tokenizer model checkpointer)]
+    (trainer)))
 
 
 (defn main []
